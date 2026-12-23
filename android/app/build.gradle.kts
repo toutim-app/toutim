@@ -33,9 +33,10 @@ android {
    signingConfigs {
         create("release") {
             keyAlias = "release"
-            keyPassword = "Positize\$2024"
+            // In ~/.gradle/gradle.properties, never in the project
+            keyPassword = providers.gradleProperty("ANDROID_RELEASE_PASSWORD").orNull
             storeFile = file("../../../../certs/android-release-key.jks")
-            storePassword = "Positize\$2024"
+            storePassword = providers.gradleProperty("ANDROID_RELEASE_PASSWORD").orNull
         }
     }
 
